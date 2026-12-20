@@ -28,6 +28,11 @@ button{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient
 .player p{font:13px Arial,sans-serif;color:#8b5b6a;margin:0 0 12px}
 audio{width:100%;height:42px}
 .note{font:13px/1.6 Arial,sans-serif;color:#966b7b;margin:18px auto;max-width:600px}
+.poem{display:none;max-width:600px;margin:6px auto 0;padding:20px 22px;background:rgba(255,250,247,.92);border:1px solid #f0d6d6;border-radius:20px;font:clamp(17px,4.4vw,21px)/1.8 Georgia,'Times New Roman',serif;color:var(--deep);text-align:center;white-space:pre-line;min-height:6em;box-shadow:0 12px 35px #87445a22}
+.poem.on{display:block}
+.poem .caret{display:inline-block;width:2px;height:1.1em;background:var(--rose);vertical-align:-0.2em;margin-left:2px;animation:blink 1s steps(2) infinite}
+.poem.done .caret{display:none}
+@keyframes blink{to{visibility:hidden}}
 #celebration{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
 .fall{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);animation:fall var(--duration) linear forwards;filter:drop-shadow(0 3px 5px #b84b7040)}
 @keyframes fall{0%{transform:translateY(-8vh) rotate(0);opacity:0}10%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--drift),112vh) rotate(560deg);opacity:0}}
@@ -66,6 +71,7 @@ audio{width:100%;height:42px}
    Browser ini belum mendukung pemutar audio.
   </audio>
  </section>
+ <section class="poem" id="poem" aria-label="Puisi"><span id="poemText"></span><span class="caret"></span></section>
  <p class="note">Terima kasih atas cinta, ketulusan, pengorbanan, dan doa yang tak pernah putus. ❤️</p>
 </main>
 
@@ -104,6 +110,35 @@ function finish(){
  pop.style.display='flex';
  requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('show')));
 }
+// Puisi yang diketik mengikuti posisi audio.
+// POEM_START / POEM_END = persentase durasi lagu tempat puisi dibacakan (perkiraan, sesuaikan jika perlu).
+const POEM_START=0.42, POEM_END=0.72;
+const POEM_TEXT=[
+ "Untukmu... wahai wanita hebat...",
+ "Mungkin dunia tak selalu melihat\nberapa banyak lelah yang kau sembunyikan.",
+ "Berapa banyak air mata yang kau tahan,\ndan berapa banyak doa yang kau panjatkan\ndemi kebahagiaan orang-orang tercinta.",
+ "Namun percayalah...",
+ "Setiap pelukanmu adalah kehangatan,\nsetiap nasihatmu adalah tuntunan,\ndan setiap pengorbananmu\nadalah cinta yang tak ternilai.",
+ "Hari ini, izinkan kami mengucapkan...",
+ "Terima kasih, Bunda.\nTerima kasih telah menjadi cahaya\nbagi keluarga dan masa depan generasi bangsa."
+].join('\n\n');
+let poemLast=-1;
+function updatePoem(){
+ try{
+  const song=document.getElementById('song');
+  const el=document.getElementById('poemText');
+  const box=document.getElementById('poem');
+  const d=song.duration;
+  if(d&&isFinite(d)){
+   const p=Math.min(1,Math.max(0,(song.currentTime/d-POEM_START)/(POEM_END-POEM_START)));
+   const n=Math.floor(p*POEM_TEXT.length);
+   if(n!==poemLast){poemLast=n;el.textContent=POEM_TEXT.slice(0,n);}
+   box.classList.toggle('on',n>0);
+   box.classList.toggle('done',p>=1);
+  }
+ }catch(e){}
+ requestAnimationFrame(updatePoem);
+}
 function unlock(){
  const val=document.getElementById('password').value;
  if(val==='wanitahebat'){
@@ -115,6 +150,7 @@ function unlock(){
   if(page.requestFullscreen){page.requestFullscreen().catch(()=>{});}
   else if(page.webkitRequestFullscreen){try{page.webkitRequestFullscreen();}catch(e){}}
   startRain();
+  updatePoem();
   const song=document.getElementById('song');
   song.addEventListener('ended',finish,{once:true});
   song.play().catch(()=>{document.querySelector('.player p').textContent='🎵 Tekan Play untuk memulai lagu Wanita Hebat';});
