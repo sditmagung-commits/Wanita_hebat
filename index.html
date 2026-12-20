@@ -49,23 +49,18 @@ audio{width:100%;height:42px}
 .gate-wrap{width:min(100%,520px);margin:auto}
 .gate-stage{position:relative}
 .gate-wrap img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px #87445a40}
-.gate-form{position:absolute;left:17.5%;top:72.1%;width:64.8%;height:9.6%;margin:0}
-.gate-form input{width:100%;height:100%;margin:0;padding:0 16px;border:3px solid #f5d27a;border-radius:999px;background:linear-gradient(135deg,#f06a9a,#d6336a);color:#fff;font:bold clamp(17px,4.6vw,26px) Arial,sans-serif;letter-spacing:1px;text-align:center;outline:none;box-shadow:0 8px 20px #bd456f55}
-.gate-form input::placeholder{color:#ffe6ef;opacity:.95}
-.gate-form input:focus{box-shadow:0 0 0 4px #ffd98a88}
-.gate-wrap #error{margin-top:14px;text-align:center}
+.gate-btn{position:absolute;left:23.2%;top:75.1%;width:55.5%;height:8.7%;margin:0;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer;box-shadow:none;font-size:0}
+.gate-btn:hover{background:#ffffff18}
+.gate-btn:focus-visible{outline:4px solid #ffd98a;outline-offset:4px}
 </style>
 </head>
 <body>
 <section class="screen" id="gate">
  <div class="gate-wrap">
   <div class="gate-stage">
-   <img src="gate_poster.webp" alt="Poster Selamat Hari Ibu. Masukkan kata sandi untuk membuka kejutan.">
-   <form class="gate-form" onsubmit="event.preventDefault();unlock();">
-    <input id="password" type="password" placeholder="Kata sandi" autocomplete="off" enterkeyhint="go" aria-label="Kata sandi">
-   </form>
+   <img src="gate_poster.webp" alt="Poster Selamat Hari Ibu. Tekan Buka untuk membuka kejutan.">
+   <button type="button" class="gate-btn" onclick="unlock()" aria-label="Buka kejutan">Buka</button>
   </div>
-  <div id="error" aria-live="polite"></div>
  </div>
 </section>
 
@@ -157,8 +152,6 @@ function updatePoem(){
  requestAnimationFrame(updatePoem);
 }
 function unlock(){
- const val=document.getElementById('password').value;
- if(val==='wanitahebat'){
   document.getElementById('gate').style.display='none';
   document.getElementById('main').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
@@ -171,11 +164,6 @@ function unlock(){
   const song=document.getElementById('song');
   song.addEventListener('ended',finish,{once:true});
   song.play().catch(()=>{document.querySelector('.player p').textContent='🎵 Tekan Play untuk memulai lagu Wanita Hebat';});
- }else{
-  document.getElementById('error').textContent='Kata sandi belum tepat. Coba lagi ya. 🌸';
-  document.getElementById('password').value='';
-  document.getElementById('password').focus();
- }
 }
 
 </script>
