@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce7">
+<title>Kejutan Hari Ibu — Keluarga Besar SDIT MuHa</title>
+<style>
+:root{--rose:#d83f78;--deep:#78334f;--gold:#d8aa56;--cream:#fffaf7}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f8dce7}body{margin:0;min-height:100vh;min-height:100dvh;width:100%;color:var(--deep);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 12% 12%,#fff 0,transparent 28%),linear-gradient(135deg,#fbe8ef,#f5d3e0 50%,#f8e9d5);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:25px 25px}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative}
+.card{width:min(100%,520px);padding:clamp(27px,6vw,40px) 24px;text-align:center;border-radius:30px;background:rgba(255,250,247,.9);border:1px solid #fff;box-shadow:0 24px 70px #87445a30;backdrop-filter:blur(12px)}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b7788c}
+h1{font-size:clamp(32px,8vw,49px);line-height:1.08;margin:14px 0;color:var(--deep)}
+.flower{font-size:48px;margin:12px}
+.sub{font:15px/1.7 Arial,sans-serif;color:#805b68}
+input{width:100%;margin:18px 0 10px;padding:16px;border:1px solid #e7bdcb;border-radius:15px;text-align:center;font-size:17px;letter-spacing:1px;color:#63384a;background:#fff;outline:none}
+input:focus{border-color:#d36b8a;box-shadow:0 0 0 4px #d36b8a22}
+button{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient(135deg,#e77e9b,#bd456f);color:white;font-size:15px;font-weight:bold;box-shadow:0 9px 20px #bd456f44;cursor:pointer}
+#error{height:22px;font:13px Arial,sans-serif;color:#b52e54;margin-top:8px}
+#main{display:none;width:100%;min-height:100vh;min-height:100dvh;margin:0;padding:clamp(12px,2.5vw,28px);text-align:center;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.poster{width:100%;max-width:1100px;margin:0 auto;padding:clamp(4px,1vw,9px);border-radius:clamp(12px,2vw,25px);background:linear-gradient(135deg,#fff,#e7c27f,#fff);box-shadow:0 20px 55px #85445a33}
+.poster img{display:block;width:100%;height:auto;max-height:calc(100dvh - 155px);object-fit:contain;border-radius:clamp(8px,1.5vw,17px)}
+.player{max-width:480px;margin:22px auto;background:#fff9f5;border:1px solid #f0d6d6;border-radius:20px;padding:17px}
+.player p{font:13px Arial,sans-serif;color:#8b5b6a;margin:0 0 12px}
+audio{width:100%;height:42px}
+.note{font:13px/1.6 Arial,sans-serif;color:#966b7b;margin:18px auto;max-width:600px}
+#celebration{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+.fall{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);animation:fall var(--duration) linear forwards;filter:drop-shadow(0 3px 5px #b84b7040)}
+@keyframes fall{0%{transform:translateY(-8vh) rotate(0);opacity:0}10%{opacity:.95}90%{opacity:.9}100%{transform:translate(var(--drift),112vh) rotate(560deg);opacity:0}}
+#finalPopup{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px;background:#49233866;backdrop-filter:blur(6px);opacity:0;transition:opacity 1.2s ease}
+#finalPopup.show{display:flex;opacity:1}
+.popup{width:min(94vw,590px);padding:clamp(28px,7vw,48px) clamp(18px,6vw,38px);text-align:center;border-radius:28px;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border:2px solid #f0d29a;box-shadow:0 24px 80px #4d203c55;transform:translateY(18px) scale(.96);transition:transform 1.2s ease}
+#finalPopup.show .popup{transform:translateY(0) scale(1)}
+.popup h2{font-size:clamp(27px,7vw,43px);line-height:1.22;margin:8px 0 16px;color:#873b59;overflow-wrap:anywhere}
+.popup p{font:clamp(15px,3.8vw,19px)/1.65 Arial,sans-serif;color:#684b57;margin:0}
+.popup .heart{font-size:clamp(38px,10vw,58px);display:block;margin-top:18px;animation:beat 1s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.18)}}
+@media(max-width:420px){.card{padding:27px 18px}#main{padding:18px 8px 35px}.popup{border-radius:22px}}
+</style>
+</head>
+<body>
+<section class="screen" id="gate">
+ <div class="card">
+  <div class="kicker">Kejutan istimewa untuk para bunda</div>
+  <div class="flower">🌷✨🌸</div>
+  <h1>Wanita Hebat</h1>
+  <p class="sub">Silakan masukkan kata sandi<br>untuk membuka kejutan dari keluarga besar SDIT MuHa.</p>
+  <input id="password" type="password" placeholder="Ketik wanitahebat" autocomplete="off" aria-label="Kata sandi">
+  <button onclick="unlock()">Buka Kejutan ✨</button>
+  <div id="error" aria-live="polite"></div>
+ </div>
+</section>
+
+<main id="main">
+ <div class="kicker">Dengan cinta dan apresiasi</div>
+ <h1>Untuk Semua Bunda Hebat 🌷</h1>
+ <div class="poster"><img src="poster_wanita_hebat.webp" alt="Poster Selamat Hari Ibu untuk keluarga besar SDIT MuHa"></div>
+ <section class="player">
+  <p>🎵 Lagu persembahan: Wanita Hebat</p>
+  <audio id="song" controls preload="metadata">
+   <source src="lagu_wanita_hebat.mp3" type="audio/mpeg">
+   Browser ini belum mendukung pemutar audio.
+  </audio>
+ </section>
+ <p class="note">Terima kasih atas cinta, ketulusan, pengorbanan, dan doa yang tak pernah putus. ❤️</p>
+</main>
+
+<div id="celebration" aria-hidden="true"></div>
+<div id="finalPopup" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+ <div class="popup">
+  <div style="font-size:clamp(30px,8vw,46px)">🌷✨</div>
+  <h2 id="finalTitle">Kami keluarga besar SDIT MuHa bangga dengan Bunda-bunda wali murid</h2>
+  <p>Terima kasih telah menjadi wanita hebat yang penuh cinta, doa, dan ketulusan.</p>
+  <span class="heart" aria-label="love">❤️</span>
+ </div>
+</div>
+
+<script>
+let rainTimer=null;
+function startRain(){
+ const layer=document.getElementById('celebration');
+ layer.style.display='block';
+ const icons=['🌸','🌷','🌹','💗','💕','✨','🌼','❤️'];
+ function drop(){
+  const el=document.createElement('span');
+  el.className='fall';el.textContent=icons[Math.floor(Math.random()*icons.length)];
+  el.style.setProperty('--x',Math.random()*100+'vw');
+  el.style.setProperty('--size',(18+Math.random()*22)+'px');
+  el.style.setProperty('--duration',(5+Math.random()*5)+'s');
+  el.style.setProperty('--drift',(Math.random()*150-75)+'px');
+  layer.appendChild(el);setTimeout(()=>el.remove(),10500);
+ }
+ for(let i=0;i<24;i++)setTimeout(drop,i*130);
+ rainTimer=setInterval(drop,320);
+}
+function finish(){
+ if(rainTimer)clearInterval(rainTimer);
+ document.getElementById('celebration').style.display='none';
+ const pop=document.getElementById('finalPopup');
+ pop.style.display='flex';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('show')));
+}
+function unlock(){
+ const val=document.getElementById('password').value;
+ if(val==='wanitahebat'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('main').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Request true browser fullscreen where supported; layout remains full-viewport if blocked.
+  const page=document.documentElement;
+  if(page.requestFullscreen){page.requestFullscreen().catch(()=>{});}
+  else if(page.webkitRequestFullscreen){try{page.webkitRequestFullscreen();}catch(e){}}
+  startRain();
+  const song=document.getElementById('song');
+  song.addEventListener('ended',finish,{once:true});
+  song.play().catch(()=>{document.querySelector('.player p').textContent='🎵 Tekan Play untuk memulai lagu Wanita Hebat';});
+ }else{
+  document.getElementById('error').textContent='Kata sandi belum tepat. Coba lagi ya. 🌸';
+  document.getElementById('password').value='';
+  document.getElementById('password').focus();
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+</script>
+</body>
+</html>
