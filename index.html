@@ -46,17 +46,25 @@ audio{width:100%;height:42px}
 .popup .heart{font-size:clamp(38px,10vw,58px);display:block;margin-top:18px;animation:beat 1s ease-in-out infinite alternate}
 @keyframes beat{to{transform:scale(1.18)}}
 @media(max-width:420px){.card{padding:27px 18px}#main{padding:18px 8px 35px}.popup{border-radius:22px}}
+.gate-wrap{width:min(100%,520px);margin:auto}
+.gate-stage{position:relative}
+.gate-wrap img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px #87445a40}
+.gate-form{position:absolute;left:17.5%;top:72.1%;width:64.8%;height:9.6%;margin:0}
+.gate-form input{width:100%;height:100%;margin:0;padding:0 16px;border:3px solid #f5d27a;border-radius:999px;background:linear-gradient(135deg,#f06a9a,#d6336a);color:#fff;font:bold clamp(17px,4.6vw,26px) Arial,sans-serif;letter-spacing:1px;text-align:center;outline:none;box-shadow:0 8px 20px #bd456f55}
+.gate-form input::placeholder{color:#ffe6ef;opacity:.95}
+.gate-form input:focus{box-shadow:0 0 0 4px #ffd98a88}
+.gate-wrap #error{margin-top:14px;text-align:center}
 </style>
 </head>
 <body>
 <section class="screen" id="gate">
- <div class="card">
-  <div class="kicker">Kejutan istimewa untuk para bunda</div>
-  <div class="flower">🌷✨🌸</div>
-  <h1>Wanita Hebat</h1>
-  <p class="sub">Silakan masukkan kata sandi<br>untuk membuka kejutan dari keluarga besar SDIT MuHa.</p>
-  <input id="password" type="password" placeholder="Ketik wanitahebat" autocomplete="off" aria-label="Kata sandi">
-  <button onclick="unlock()">Buka Kejutan ✨</button>
+ <div class="gate-wrap">
+  <div class="gate-stage">
+   <img src="gate_poster.webp" alt="Poster Selamat Hari Ibu. Masukkan kata sandi untuk membuka kejutan.">
+   <form class="gate-form" onsubmit="event.preventDefault();unlock();">
+    <input id="password" type="password" placeholder="Kata sandi" autocomplete="off" enterkeyhint="go" aria-label="Kata sandi">
+   </form>
+  </div>
   <div id="error" aria-live="polite"></div>
  </div>
 </section>
@@ -169,7 +177,7 @@ function unlock(){
   document.getElementById('password').focus();
  }
 }
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+
 </script>
 </body>
 </html>
