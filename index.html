@@ -43,6 +43,7 @@ audio{width:100%;height:42px}
 #finalPopup.show{display:flex;opacity:1}
 .popup{width:min(94vw,590px);padding:clamp(28px,7vw,48px) clamp(18px,6vw,38px);text-align:center;border-radius:28px;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border:2px solid #f0d29a;box-shadow:0 24px 80px #4d203c55;transform:translateY(18px) scale(.96);transition:transform 1.2s ease}
 #finalPopup.show .popup{transform:translateY(0) scale(1)}
+.popup-logo{display:block;width:clamp(110px,30vw,150px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 6px 14px #4d203c33)}
 .popup h2{font-size:clamp(27px,7vw,43px);line-height:1.22;margin:8px 0 16px;color:#873b59;overflow-wrap:anywhere}
 .popup p{font:clamp(15px,3.8vw,19px)/1.65 Arial,sans-serif;color:#684b57;margin:0}
 .popup .heart{font-size:clamp(38px,10vw,58px);display:block;margin-top:18px;animation:beat 1s ease-in-out infinite alternate}
@@ -85,7 +86,7 @@ audio{width:100%;height:42px}
 <div id="celebration" aria-hidden="true"></div>
 <div id="finalPopup" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
  <div class="popup">
-  <div style="font-size:clamp(30px,8vw,46px)">🌷✨</div>
+  <img class="popup-logo" src="logo_sdit.webp" alt="Logo SDIT Muhammadiyah Kota Cirebon">
   <h2 id="finalTitle">Kami keluarga besar SDIT MuHa bangga dengan Bunda-bunda wali murid</h2>
   <p>Terima kasih telah menjadi wanita hebat yang penuh cinta, doa, dan ketulusan.</p>
   <span class="heart" aria-label="love">❤️</span>
