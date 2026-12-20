@@ -112,8 +112,8 @@ function finish(){
  requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('show')));
 }
 // Puisi yang diketik mengikuti posisi audio.
-// POEM_START / POEM_END = persentase durasi lagu tempat puisi dibacakan (perkiraan, sesuaikan jika perlu).
-const POEM_START=0.42, POEM_END=0.72;
+// POEM_START_SEC / POEM_END_SEC = detik lagu saat ketikan puisi mulai dan selesai (sesuaikan jika perlu).
+const POEM_START_SEC=108, POEM_END_SEC=200;
 const POEM_TEXT=[
  "Untukmu... wahai wanita hebat...",
  "Mungkin dunia tak selalu melihat\nberapa banyak lelah yang kau sembunyikan.",
@@ -131,7 +131,7 @@ function updatePoem(){
   const box=document.getElementById('poem');
   const d=song.duration;
   if(d&&isFinite(d)){
-   const p=Math.min(1,Math.max(0,(song.currentTime/d-POEM_START)/(POEM_END-POEM_START)));
+   const p=Math.min(1,Math.max(0,(song.currentTime-POEM_START_SEC)/(POEM_END_SEC-POEM_START_SEC)));
    const n=Math.floor(p*POEM_TEXT.length);
    if(n!==poemLast){poemLast=n;el.textContent=POEM_TEXT.slice(0,n);}
    box.classList.toggle('on',n>0);
