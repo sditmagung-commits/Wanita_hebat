@@ -113,7 +113,7 @@ function finish(){
 }
 // Puisi yang diketik mengikuti posisi audio.
 // POEM_START_SEC / POEM_END_SEC = detik lagu saat ketikan puisi mulai dan selesai (sesuaikan jika perlu).
-const POEM_START_SEC=108, POEM_END_SEC=200;
+const POEM_START_SEC=108, POEM_END_SEC=240;
 const POEM_TEXT=[
  "Untukmu... wahai wanita hebat...",
  "Mungkin dunia tak selalu melihat\nberapa banyak lelah yang kau sembunyikan.",
@@ -123,7 +123,13 @@ const POEM_TEXT=[
  "Hari ini, izinkan kami mengucapkan...",
  "Terima kasih, Bunda.\nTerima kasih telah menjadi cahaya\nbagi keluarga dan masa depan generasi bangsa."
 ].join('\n\n');
-let poemLast=-1, poemFocused=false;
+let poemLast=-1;
+// Layar mengikuti ketikan: kalau kotak puisi muat, dipusatkan; kalau tidak, baris terakhir selalu terlihat.
+function followPoem(box){
+ const r=box.getBoundingClientRect(), vh=window.innerHeight, margin=20;
+ const dy=(r.height<=vh-2*margin)? (r.top+r.height/2-vh/2) : (r.bottom-(vh-margin));
+ if(Math.abs(dy)>4) window.scrollBy({top:dy,behavior:'smooth'});
+}
 function updatePoem(){
  try{
   const song=document.getElementById('song');
@@ -133,10 +139,11 @@ function updatePoem(){
   if(d&&isFinite(d)){
    const p=Math.min(1,Math.max(0,(song.currentTime-POEM_START_SEC)/(POEM_END_SEC-POEM_START_SEC)));
    const n=Math.floor(p*POEM_TEXT.length);
-   if(n!==poemLast){poemLast=n;el.textContent=POEM_TEXT.slice(0,n);}
+   const changed=n!==poemLast;
+   if(changed){poemLast=n;el.textContent=POEM_TEXT.slice(0,n);}
    box.classList.toggle('on',n>0);
    box.classList.toggle('done',p>=1);
-   if(n>0&&!poemFocused){poemFocused=true;box.scrollIntoView({behavior:'smooth',block:'center'});}
+   if(n>0&&changed) followPoem(box);
   }
  }catch(e){}
  requestAnimationFrame(updatePoem);
