@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8dce7">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Kejutan Hari Ibu — Keluarga Besar SDIT MuHa</title>
 <style>
 :root{--rose:#d83f78;--deep:#78334f;--gold:#d8aa56;--cream:#fffaf7}
@@ -122,7 +123,7 @@ const POEM_TEXT=[
  "Hari ini, izinkan kami mengucapkan...",
  "Terima kasih, Bunda.\nTerima kasih telah menjadi cahaya\nbagi keluarga dan masa depan generasi bangsa."
 ].join('\n\n');
-let poemLast=-1;
+let poemLast=-1, poemFocused=false;
 function updatePoem(){
  try{
   const song=document.getElementById('song');
@@ -135,6 +136,7 @@ function updatePoem(){
    if(n!==poemLast){poemLast=n;el.textContent=POEM_TEXT.slice(0,n);}
    box.classList.toggle('on',n>0);
    box.classList.toggle('done',p>=1);
+   if(n>0&&!poemFocused){poemFocused=true;box.scrollIntoView({behavior:'smooth',block:'center'});}
   }
  }catch(e){}
  requestAnimationFrame(updatePoem);
